@@ -214,13 +214,24 @@ function PaymentScreen({
                         ? "ring-2 scale-105"
                         : dark ? "border-slate-700 hover:border-slate-600" : "border-slate-200 hover:border-slate-300"
                     }`}
-                    style={upiApp === app.id ? { borderColor: app.color, ringColor: app.color, background: app.bg } : { background: dark ? "rgba(255,255,255,0.03)" : "#F8FAFC" }}
+                    style={upiApp === app.id ? { borderColor: app.color, boxShadow:'0 0 0 2px ${app.color}', background: app.bg } : { background: dark ? "rgba(255,255,255,0.03)" : "#F8FAFC" }}
                   >
                     <div className="text-2xl mb-1">{app.emoji}</div>
-                    <div className="text-xs font-semibold" style={{ color: upiApp === app.id ? app.color : undefined, lineHeight: 1.2 }}
-                      className={upiApp === app.id ? "" : dark ? "text-slate-400" : "text-slate-600"}>
-                      {app.label}
-                    </div>
+                    <div
+  className={`text-xs font-semibold ${
+    upiApp === app.id
+      ? ""
+      : dark
+        ? "text-slate-400"
+        : "text-slate-600"
+  }`}
+  style={{
+    color: upiApp === app.id ? app.color : undefined,
+    lineHeight: 1.2
+  }}
+>
+  {app.label}
+</div>
                   </button>
                 ))}
               </div>
